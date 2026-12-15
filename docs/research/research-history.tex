@@ -1,0 +1,490 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,array,booktabs}
+\usepackage[no-math]{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}[Scale=.91]
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1C3247}
+\definecolor{accent}{HTML}{086B67}
+\definecolor{muted}{HTML}{536B7B}
+\definecolor{wash}{HTML}{EDF5F4}
+\usepackage[unicode,colorlinks,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Levi-flat hypersurfaces in the complex projective plane: Research history},pdfsubject={An English account of the ChatGPT research discussions and CP2-Lean}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted} Levi-flat hypersurfaces in the complex projective plane}
+\fancyhead[R]{\small\sffamily\color{muted} Research history}
+\fancyfoot[C]{\small\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\baselinestretch}{1.085}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .15em minus .08em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000
+\newcommand{\CP}{\mathbb{CP}^{2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\head}[1]{\par\addvspace{.42\baselineskip}\noindent{\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\stage}[3]{\clearpage\phantomsection\label{#1}\pdfbookmark[1]{#3}{#1}\noindent{\sffamily\bfseries\small\color{accent}#2}\par\vspace{1.7mm}\noindent{\sffamily\bfseries\fontsize{17}{23}\selectfont\color{ink}#3}\par\vspace{.5mm}\noindent{\color{accent}\rule{\linewidth}{.6pt}}\par\medskip}
+\newcommand{\Repo}[2]{#2 (\code{#1})}
+\newcommand{\refrow}[2]{\par\noindent{\sffamily\bfseries\color{accent}#1}\quad #2\par}
+\newcommand{\src}[1]{\hfill\hyperref[sources]{\textup{#1}}}
+\newcounter{promptno}
+\newcommand{\prompt}[2]{%
+  \par\stepcounter{promptno}\begingroup
+  \leftskip=24mm\rightskip=0pt plus 1.5em
+  \noindent\llap{\makebox[24mm][l]{\small\sffamily\bfseries\color{accent}P\ifnum\value{promptno}<10 0\fi\arabic{promptno}\hspace{2.8mm}{\normalfont\small\sffamily\color{muted}#1}}}%
+  \textquotedblleft{}#2\textquotedblright\par\endgroup}
+\newcommand{\rowdate}[4]{\hyperref[#1]{#2}&\hyperref[#1]{#3}&{\color{muted}#4}&\pageref{#1}\\}
+\begin{document}
+\thispagestyle{plain}
+\phantomsection\label{home}\pdfbookmark[1]{Research timeline}{home}
+{\small\sffamily\bfseries\color{accent} RESEARCH HISTORY \hfill 4 NOVEMBER -- 14 DECEMBER 2026}\par
+\vspace{5mm}
+{\sffamily\bfseries\fontsize{25}{30}\selectfont\color{ink}
+Levi-flat hypersurfaces in the\\ complex projective plane}\par
+\vspace{2mm}
+{\large\sffamily\color{muted} A chronological account of the discussions, drafts, and Lean proofs}\par
+\vspace{2mm}
+{\color{accent}\rule{\linewidth}{1pt}}\par
+\medskip
+Could a compact Levi-flat hypersurface without boundary be embedded in \(\CP\)? The first questions concerned the restrictions imposed by curvature and holonomy. A search for examples on fake projective planes then brought a different question into focus. Could the normal bundle of a foliation have positive self-intersection in the presence of a Levi-flat?
+
+The December entries trace how two questions came together. Must every regular leaf closure meet a singularity? Can the tangent direction of a smooth Levi-flat be extended holomorphically?
+
+\head{Timeline}
+{\small\sffamily
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule
+\textbf{Date} & \textbf{Discussion and record} & \textbf{Prompts} & \textbf{Page}\\
+\midrule
+\rowdate{early}{4--24 Nov}{The normal bundle and the curvature bound}{P01--P07}
+\rowdate{boundary}{25--30 Nov}{Holomorphic forms and topology}{P08--P12}
+\rowdate{examples}{3--5 Dec}{The search on fake projective planes}{P13--P17}
+\rowdate{parallel}{7 Dec}{Launching the parallel investigation}{P18--P25}
+\rowdate{project}{8 Dec}{The report after 25 versions}{P26--P27}
+\rowdate{api}{9--10 Dec}{The Colab research system and the API}{—}
+\rowdate{analytic}{10--11 Dec}{From the topology report to the residue audit}{—}
+\rowdate{morning}{12 Dec, 06:55--08:58}{Two surfaces and a common sign question}{P28--P30}
+\rowdate{fake}{12 Dec, 09:27--09:50}{Smoothness and minimal sets}{P31--P34}
+\rowdate{route}{12 Dec, 11:21--23:36}{The first Lean files and the two theorems}{P35--P39}
+\rowdate{analysis}{13 Dec, 00:10--05:52}{Metric gluing and independent proof checks}{P40--P42}
+\rowdate{proof}{13 Dec, 06:33--08:59}{The curvature integral and extension}{—}
+\rowdate{lean}{13 Dec, 09:45--21:37}{Proof reconstruction and linear alternatives}{P43--P47}
+\rowdate{cone}{14 Dec}{The archive and the cone metric proof}{P48--P50}
+\midrule
+&\hyperref[sources]{Research records and manuscripts}&&\pageref{sources}\\
+\bottomrule
+\end{tabular*}}
+\medskip
+
+\head{How to read the entries}
+The 50 numbered quotations translate selected Japanese messages from the researcher. Times use Japan Standard Time (JST). The entries for 9--12 December describe the API runs without reproducing automated prompts. Brackets mark editorial clarifications. \src{[18]}
+
+{\small\color{muted}Dates for outputs follow the documents, file records, or commits. The text distinguishes the claims of the research drafts from the scope of the Lean proofs.}
+
+\stage{early}{01 \quad 4--24 NOV\hfill\hyperref[home]{TIMELINE}}{The normal bundle and the curvature bound}
+
+\head{4 November \enspace A connection near a hypothetical hypersurface}
+\prompt{00:05}{Suppose there is a real-analytic Levi-flat hypersurface in \(\CP\). Can we construct a holomorphic connection on some tensor power of the normal bundle of the Levi foliation in a neighborhood of the hypersurface?}
+The first question concerns how the geometry of the complex leaves extends beyond the hypersurface.
+
+\head{11 November \enspace Comparing metrics}
+\prompt{04:53}{Suppose a holomorphic foliation on \(\CP\) has an invariant Levi-flat hypersurface. Compare the curvatures of two metrics on its normal bundle, one induced by the Fubini--Study metric and the other estimated from the Lyapunov exponent in terms of the degree of the foliation.}
+
+\head{12 November \enspace A benchmark for curvature}
+\prompt{10:24}{Can we improve the Adachi--Brinkschulte curvature restriction for Levi-flat hypersurfaces?}
+Normalize the Fubini--Study metric to have holomorphic sectional curvature \(4\). With unit normal \(\nu\), put \(\xi=-J\nu\) and \(r_\xi=\operatorname{Ric}^M(\xi,\xi)\). The published Adachi--Brinkschulte theorem rules out \(r_\xi>-4\) everywhere on \(M\). The discussions used \(r_\xi=2-|\kappa|^2\), where \(\kappa=\nabla_\xi^M\xi\), and the leafwise potential identity \(\Delta_{\mathcal F}a=6-K_{\mathcal F}\) to connect curvature, holonomy, and harmonic measures. \src{[1, 4]}
+
+\head{18 November \enspace Reversing the question}
+\prompt{10:45}{Please suggest a promising approach to the well-known open problem of whether a smooth Levi-flat hypersurface exists in \(\CP\).}
+\prompt{18:10}{Could we derive the \(-22\) curvature bound for Levi-flat hypersurfaces in \(\CP\) by analyzing Bergman spaces?}
+\prompt{18:34}{Could we use analysis on the complement?}
+\prompt{19:04}{Conversely, can we use this analysis to deduce anything about the Bergman spaces of the complement?}
+P05 sought another proof of the \(-22\) estimate. P07 reversed the direction of the argument.
+
+\head{24 November \enspace The collected estimates}
+According to the project record, the original \(-22\) curvature results were obtained using \textbf{Claude Fable 5.2} through the free Team plan for scientists. The November notes report that, with \(x=-\int K_{\mathcal F}\,dm\) for a harmonic probability measure \(m\) of the induced leaf metric,
+\[
+ \int r_\xi\,dm<-22-\frac{(x-6)^2}{x},
+ \qquad
+ \text{each leaf contains a point where }r_\xi<-22 .
+\]
+The notes compare harmonic-density methods, Jensen-type averages, and finite-rank constraints for holomorphic lifts. These bounds restrict a hypothetical embedding. The nonexistence argument still needed an incompatible estimate. \src{[4]}
+
+\stage{boundary}{02 \quad 25--30 NOV\hfill\hyperref[home]{TIMELINE}}{Holomorphic forms on the two sides}
+
+\head{25 November \enspace Two independent choices of metric}
+A note on weighted canonical Bergman spaces recorded one way to study the complement. Write \(r\) for a positive boundary distance inside a complementary domain. The question was how much singular weight a holomorphic two-form could tolerate near the boundary.
+
+The discussions examined Ohsawa--Takegoshi-type estimates, the boundary Diederich--Fornæss (DF) index, and Hardy-type integrability. The two-metric note varies two transverse lengths independently and sets
+\[
+ A_h=i\partial_{\mathcal F}\log h\wedge\bar\partial_{\mathcal F}\log h,\quad
+ \Theta_k=-i\partial_{\mathcal F}\bar\partial_{\mathcal F}\log k,\quad
+ E=\inf_{\Theta_k>0}\sup_M A_h/\Theta_k .
+\]
+With positive boundary DF index, the note derives an infinite-dimensional space of holomorphic canonical forms integrable against the weight \(r^{-\nu}\) when \(0\le\nu<1\) and \(\nu E<1\). Applying this to \(\CP\) called for suitable weights on both sides and a way to turn the resulting forms into a vanishing or gluing contradiction. Disk-bundle suspensions, holonomy exponents, and iterative weight improvements grew out of this analysis. \src{[5]}
+
+\head{28 November \enspace Changing the metric or exploiting the two sides}
+\prompt{02:24}{Our discussions so far have given a curvature bound of \(-22\) for Levi-flat hypersurfaces in \(\CP\). Could we improve the bound by deforming the Fubini--Study metric by a flow near the hypersurface?}
+\prompt{02:29}{Can we exploit the asymmetry between the two sides of the complement of the Levi-flat hypersurface?}
+A deformation would have to improve the estimate while preserving the geometric identities used to derive it. The second suggestion raised a different possibility. The two complementary domains might provide different holomorphic data even though they share the same boundary.
+
+\head{30 November \enspace From boundary sections to the topology of the leaves}
+\prompt{10:38}{For which degrees of a line bundle can we guarantee the existence of a nonzero \(L^2\) CR section without additional assumptions?}
+\prompt{10:45}{Do the curvature restrictions impose stronger constraints on a Levi-flat hypersurface in \(\CP\) as a foliated three-manifold?}
+\prompt{11:07}{How can we use the exactness of the Fubini--Study form [on the hypersurface]?}
+Pushing two-cycles off \(M\) in a collar and using the positive definite intersection form of \(\CP\) gives real exactness of the Fubini--Study form restricted to \(M\). Its positivity on leaves obstructs compact leaves and positive closed directed currents. The discussion therefore kept track of the separate case of positive harmonic currents, which need not be closed.
+
+Circle bundles, tautness, plane fields, contact perturbations, Stein complements, and Chern classes supplied further constraints. A calculation with real coefficients could lose torsion information. This mattered when asking whether a line bundle itself, or only one of its powers, was trivial.
+
+The existence question for CR sections without further hypotheses remained open. \src{[5, 6]}
+
+\stage{examples}{03 \quad 3--5 DEC\hfill\hyperref[home]{TIMELINE}}{Looking for examples on fake projective planes}
+
+\head{3 December \enspace A request for another approach}
+\prompt{10:13}{All our discussions so far on the conjectured nonexistence of Levi-flat hypersurfaces in \(\CP\) have reached an impasse. Please suggest a new approach.}
+A comparison with surfaces of general type offered a way to separate topological restrictions from restrictions tied to the Fubini--Study metric.
+
+\head{4 December \enspace General type and a proposed construction}
+\prompt{10:25}{In light of Deroin and Dupont's work on Levi-flat hypersurfaces in surfaces of general type, what can we say about Levi-flat hypersurfaces in a fake projective plane?}
+\prompt{10:31}{On a surface of general type, can't we obtain a Levi-flat hypersurface by pulling back a curve under a map to a Riemann surface?}
+A fake projective plane \(X=\Gamma\backslash\mathbb B^2\) has the Betti numbers of \(\CP\). On both surfaces the intersection form modulo torsion is \([1]\). Yet for an ample generator \(H\) with \(H^2=1\), the canonical class is numerically \(3H\) on \(X\) and \(-3H\) on \(\CP\). The question about Deroin and Dupont's work on surfaces of general type suggested comparing the two planes. Which obstructions use only the intersection form?
+
+A regular fiber of a surjective holomorphic map from the surface to a Riemann surface has self-intersection zero and positive Kähler area. Its class would be nonzero, which is impossible for the intersection form \([1]\). Thus pulling back a real curve under such a map cannot produce an example on a fake projective plane.
+
+\head{4 December \enspace A pencil of foliations on a ball quotient}
+\prompt{10:33}{Which fake projective plane has the richest structure?}
+\prompt{10:50}{Please try to prove existence.}
+The search focused on a model with a group of order 21 acting on it. Two quadratic vector fields defined a pencil of foliations with \(N=K_X\). The calculation used 84 cubic equations for the embedded surface. Numerical continuation then followed trajectories toward a candidate orbit of 21 singularities. The transcription of the equations and the positions of the singularities still required independent verification. \src{[13]}
+
+\head{5 December \enspace What a long trajectory can show}
+The next runs approximated leafwise diffusion for the induced Fubini--Study metric. They measured the time spent near the candidate singularities. The numerical correction that brings a point back to the surface may also move it across leaves. Even a long run therefore could not determine the closure of a single leaf. The search had produced a concrete family to test, with existence still open. \src{[13]}
+
+\stage{parallel}{04 \quad 7 DEC\hfill\hyperref[home]{TIMELINE}}{Can a sharper estimate force a contradiction?}
+
+\head{7 December \enspace Curvature and the role of singularities}
+\prompt{04:36}{Please investigate whether we can substantially improve the bound of just below \(-22\) on the totally real Ricci curvature of a Levi-flat hypersurface in \(\CP\).}
+\prompt{05:00}{Are there restrictions on other curvatures?}
+\prompt{05:09}{Does this lead to a contradiction?}
+A necessary curvature bound gives a contradiction only if some other argument excludes the required curvature. The next questions asked whether fixing the degree would supply the missing information.
+\prompt{09:34}{Could we use what we know about holomorphic foliations of degree four to obtain an estimate?}
+\prompt{09:56}{Can we use information about the singularities of the foliation?}
+
+\head{Organizing the parallel investigation}
+\prompt{10:39}{We will tackle the question of whether Levi-flat hypersurfaces exist in \(\CP\) from both directions, existence and nonexistence. Please devise several research plans, assign them to Astra agents at the medium reasoning setting, and coordinate their work. Have other agents review each agent's work and provide feedback. Please also prepare a brief summary of progress every hour for me to read.}
+The work divided into a search for a realizable embedding and a search for an obstruction. On the construction side, an abstract foliation still needed enough global CR maps to embed it. On the obstruction side, the estimates had to hold for every hypothetical embedding.
+
+\head{Afternoon \enspace Revisiting the target}
+\prompt{16:00}{Our earlier conversations make it clear that the curvature bound can be improved to \(-22\). Please investigate what lies beyond that.}
+\prompt{16:42}{Could you assign someone to work exclusively on each approach?}
+The research log tracked the numerical bounds separately from the assumptions on harmonic measures. Other entries followed circle-bundle suspensions, holomorphic forms on the complementary domains, and the possible zero sets of those forms. \src{[6]}
+
+\head{19:05 \enspace A separate test in degree two}
+The computer-assisted study of \(F_4\) examined accumulation at the unique singularity of one degree-two foliation. This example did not answer the morning question about degree four or settle accumulation for an arbitrary foliation. \src{[7]}
+
+\stage{project}{05 \quad 8 DEC\hfill\hyperref[home]{TIMELINE}}{What the first 25 versions established}
+
+\head{8 December \enspace Closing the parallel investigation}
+\prompt{07:51}{We are making no progress with this approach, so I am ending the project.}
+\prompt{07:52}{Please prepare a final report based on the research log through version 25. Set out which results have been checked, which conclusions depend on earlier lemmas, and why we did not reach a proof of either existence or nonexistence.}
+The report separated the model calculations from the hypotheses needed to apply them. The 25 versions refer to the research log. The software versions below belong to a separate project.
+
+\head{The search for an embedding}
+Circle-bundle and plane-field constraints led to an abstract suspension of genus \(6\) with Euler number of absolute value \(4\). Versions 23--25 examined winding along the boundaries of branched annuli and the Hopf invariant of a ten-sheeted covering. For a specified projection, the discriminant degree \(90\) required by the proposed embedding was incompatible with the \(30\) simple-branch zeros. Extending this exclusion to arbitrary projections would require control of their branch configurations or monodromy. Constructing an embedding would require global CR maps for a single leaf complex structure that separate both points and tangent vectors. \src{[6]}
+
+\head{Quantitative obstructions}
+Using earlier analytic lemmas in the project, the final report records that each leaf contains a point with \(r_\xi<-22.0006452\) and that the harmonic-measure average is below \(-22-5.85336323\times10^{-6}\). The numerical checks reproduced the interior and boundary calculations over 2,000 intervals each and the average over 2,651 cells. Those checks cover the numerical estimates given the reduction. The stronger conditional average bound of \(-23.035\) required enough harmonic mass near short leafwise closed geodesics. The investigation did not establish that mass condition for an arbitrary embedding. \src{[6]}
+
+\head{Forms on both sides and the boundary obstruction}
+The project pursued a construction of nonzero \(L^2\) holomorphic 2-forms on both complementary domains from a Green primitive associated with a harmonic current. The distributional \(\bar\partial\) still includes a boundary term. Splitting off common algebraic factors led to residual zero curves and the exclusion of annular ends captured by one small flow box. A lower bound on the accumulation diameter, depending on the minimal support and covering, left open accumulation through several boxes and ends of infinite topological type.
+
+A local example with a fixed Cantor transversal showed that small \(L^2\) norms on both sides with the critical logarithmic weight can coexist with a boundary term of nonzero total variation. To conclude that the term vanishes for an actual projective embedding would require further global control. The investigation tracked similar realization issues for transverse projective structures, short geodesics, and CR functions with prescribed poles. \src{[6]}
+
+\textbf{Outcome.} The investigation ruled out specific models and improved necessary conditions. Existence and nonexistence both remained unresolved.
+
+\stage{api}{06 \quad 9--10 DEC\hfill\hyperref[home]{TIMELINE}}{Running the research system through the API}
+
+\head{9 December \enspace From the research log to executable runs}
+After the parallel investigation ended, work continued in a Python research system run from Google Colab. Its scheduler sent requests to the OpenAI Responses API. Google Drive held the working files, including the state needed to resume a run. This made it possible to trace a mathematical claim back to a particular round, the team that proposed it, and the review it received.
+
+The Responses API edition of version 0.4.3 allowed the scheduler to call the model directly. At 23:08 a live test with \code{gpt-5.4-mini} recorded six calls. Five outputs passed the program's format checks and one failed. The distinction mattered later when counting which results had entered the research record. \src{[19]}
+
+\head{9 December, 23:28 to 10 December, 00:35 \enspace Distributing the work}
+The distributed scheduler in versions 0.5.0 and 0.5.1 gave each team a separate research task. It saved each response and passed the proposed argument to a reviewer. The early tests involved analysis and construction. On 10 December the experiments moved from \code{gpt-5.4-mini} to \code{gpt-6.2-sol}. A topology update added a fourth perspective alongside analysis, construction, and dynamics. The teams could exchange findings between rounds.
+
+\head{10 December, 02:25 \enspace A parallel question about CR sections}
+The note on transverse regularity distinguished Sobolev regularity from the vanishing of a boundary current. Its thresholds used hypotheses including uniqueness of the harmonic current and positive normal degree. This left the unconditional question of 30 November open. \src{[5]}
+
+\head{08:32 \enspace Five rounds with four teams}
+One completed run divided the work as follows. \src{[19]}
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textsf{\textbf{Stage}} & \textsf{\textbf{Calls per round}} & \textsf{\textbf{Rounds}} & \textsf{\textbf{Total calls}}\\
+\midrule
+Research across four teams & 4 & 5 & 20\\
+Review across four teams & 4 & 5 & 20\\
+\bottomrule
+\end{tabular*}}
+
+The 40 calls used 887,150 tokens. Topics included projective inflections, the geometry of folds in a pencil, and constraints on the topology of the two sides. The reviewers classified ten proposals as promising and ten as conditional. These judgments helped select questions for follow-up. Each mathematical implication still needed to be checked.
+
+\head{11:21--12:15 \enspace Changing how questions were selected}
+The design review identified a risk of repeatedly attacking the same missing implication. Versions 0.6.0 and 0.6.1 separated independent exploration from comparison with earlier work. The scheduler could set a direction aside, resume it when new evidence appeared, or assign a difficult step to a further model call. \src{[19]}
+
+\stage{analytic}{07 \quad 10--11 DEC\hfill\hyperref[home]{TIMELINE}}{From the topology report to the residue audit}
+
+\head{10 December, 12:35 \enspace A division of work between models}
+A five-round run of version 0.6.1 recorded 40 calls to \code{gpt-6.2-sol} for research and review, plus three calls to \code{gpt-6.2-astra} for selected questions in dynamics. The system recorded the two kinds of work separately. \src{[20]}
+
+\head{Early afternoon \enspace Ramification along a leaf}
+For a center \(p\) outside the hypersurface, the pencil projection \(\pi_p\) restricts to a holomorphic map along a leaf. The investigation counted zeros of \((\pi_p\circ u)'\) on a uniformizing disk \(u\). Here the lines varied and the foliation was fixed. In the \hyperref[examples]{4 December calculation}, the family consisted of different foliations on one surface.
+
+\head{14:35--15:05 \enspace A stronger test for a degree-two example}
+A separate three-round run recorded 24 calls to Sol and three to Astra. In round three, the topology team proposed replacing a count of singularities on each side of an invariant hypersurface by a sum of Baum--Bott residues. For a perturbation with seven simple singularities, it predicted that no nonempty proper subset had real residue sum. The review identified a point to verify independently. How does the curvature integral on a small ball around a singularity match the normalized local residue? \src{[20]}
+
+\head{11 December \enspace What the audit established}
+Nonreal individual residues can have a real sum. The test therefore required both a formula for each side and an analysis of all possible allocations of the singularities.
+
+For a foliation regular and tangent along \(M\), the audit used a real transverse frame \(s\), its real Bott form \(A\), and the outward boundary orientation on each side \(W\). It obtained
+\[
+ \sum_{p\in\operatorname{Sing}\mathcal F\cap W^\circ}\operatorname{BB}_p
+ =
+ \langle c_1(N,s)^2,[W,\partial W]\rangle
+ -\frac1{4\pi^2}\int_{\partial W} A\wedge dA .
+\]
+The sum is real. The generally nonzero Chern--Simons term prevents an integrality conclusion from this formula. For two explicit imaginary perturbations in degree two, the audit checked analytically that every nonempty proper subset of the seven simple singularities has nonreal residue sum. The possibility that all singularities lie on one side survived. \src{[7]}
+
+\head{11 December \enspace Preserving negative results}
+An audit found that a previous obstruction to a weighted supersolution argument survived in raw notes but had been missed in the structured record. Version 0.6.2 addressed this problem by combining histories across releases and tracking reasons to suspend a line of work. A run starting at 20:37 completed four rounds before reaching its token budget. \src{[20]}
+
+\stage{morning}{08 \quad 12 DEC, 06:55--08:58\hfill\hyperref[home]{TIMELINE}}{Two surfaces and a common sign question}
+
+\head{12 December, 06:55--07:13 \enspace The real-analytic problem}
+\prompt{06:55}{Taking our work so far into account, please reach a conclusion on whether real-analytic Levi-flat hypersurfaces exist in \(\CP\).}
+The 07:10 note treated curvature and a neighborhood of a particular degree-two example. Its scope prompted a question about the degree of the foliation. \src{[7]}
+\prompt{07:13}{If we impose a restriction on the degree of the foliation, can we prove that it has no invariant real hypersurface?}
+Lins Neto's Theorem 4 extends the Levi foliation to a global holomorphic foliation leaving the hypersurface invariant. The nonexistence result in that paper requires \(n\ge3\). For a reduced degree-\(d\) foliation in \(\CP\), taking the double dual extends the regular normal quotient to a line bundle with \(N_{\mathcal F}^2=(d+2)^2>0\). \src{[2, 7]}
+
+\head{07:36--07:59 \enspace Two investigations in parallel}
+Part I on fake projective planes used the intersection form to exclude a transverse invariant measure. It then applied extension results to obtain a global foliation with normal line \(N\equiv mH\), \(m>0\). Meanwhile, the degree question in \(\CP\) became more specific.
+\prompt{07:41}{What about degree three?}
+At 07:53, a separate API report recorded four rounds on version 0.6.2, with 35 calls to \code{gpt-6.2-sol} and three to \code{gpt-6.3-astra}. The run reached its token budget. Its proposals still required mathematical verification. \src{[20]}
+
+At 07:59, Part II of the fake projective plane study restricted oriented circle bundles over oriented surfaces of genus \(g\ge2\). Its convention gives
+\[
+ e=n^2,\qquad 2g-2=n^2+3n,\qquad n\mid m
+\]
+for a positive integer \(n\). This eliminated the earlier alternative \(2g-2=n^2+n\). The two notes left the general existence question open. \src{[14]}
+
+\head{08:54 \enspace A proposed inequality on a compact Kähler surface}
+Part III asked whether a holomorphic foliation on a compact Kähler surface, regular along an invariant real-analytic Levi-flat and with isolated singularities elsewhere, must satisfy
+\[
+ N^2=\langle c_1(N)^2,[X]\rangle\le 0.
+\]
+The draft applied Stokes' theorem twice to a singular transverse metric. It sought compactly supported corrections to the log length that would drive an elliptic residual to zero in \(L^2\). \src{[15]}
+
+\head{08:58 \enspace A different construction on the projective plane}
+The cone metric manuscript put hyperbolic metrics on the cut fibers of a pencil of lines, with cone data at tangencies. It tracked collisions and topology changes as the line moved. Its proposed contradiction also involved the square of the normal bundle. \src{[8]}
+
+\stage{fake}{09 \quad 12 DEC, 09:27--09:50\hfill\hyperref[home]{TIMELINE}}{How one sign question became two problems}
+
+\head{12 December \enspace Extending the Levi direction}
+\prompt{09:27}{What about the smooth case?}
+The argument of Part III began with a holomorphic foliation already defined near a real-analytic hypersurface. For a smooth Levi-flat the tangent direction is initially defined only on the hypersurface. The problem was to extend it holomorphically.
+
+\head{09:34 \enspace Revising the real-analytic argument}
+\prompt{09:34}{Please revise the paper on the real-analytic case.}
+While the smooth case was under investigation, a separate review of Part III examined the connection formula, the extension across the complement, and the equality case.
+
+\head{09:39 \enspace Part IV and the transverse Taylor series}
+Part IV proposed using positive leafwise curvature of the normal line. A contracting normal frame on a plaque boundary gives a factor \(\lambda^q\), \(0<\lambda<1\), at Taylor order \(q\). The aim was to control all higher coefficients from finitely many initial bounds. The draft proposed both holomorphic extension and real analyticity. \src{[16]}
+
+\head{09:40 \enspace A question about the scope of the argument}
+\prompt{09:40}{Does the exceptional minimal set conjecture also follow from this result?}
+An exceptional minimal set need not come with a real-analytic transverse curve. This left a case that the argument for a hypersurface did not cover.
+
+\head{09:44--09:45 \enspace Part III, revision 3}
+For \(y=\operatorname{Im}t\), the revised computation of the Chern connection used
+\[
+ 2\partial(y^2 b)=4yb\,\partial y+2y^2\partial b=-2iyb\,dt+2y^2\partial b .
+\]
+The corrected coefficient of \(y\,dt\) is \(-2ib\). The draft also treated equality. A flat normal line would yield a closed semipositive form with positive Kähler pairing and square zero, impossible for the definite intersection form. On \(\CP\) the twisted Euler sequence already gives strict positivity. \src{[15]}
+
+\head{09:47--09:50 \enspace The pencil and Part V}
+\prompt{09:47}{Does the argument use the self-intersection number of the first Chern class of the normal bundle at any point?}
+The pencil calculation uses the normal square through the direction tangent to the leaf at the center. In the parallel investigation, Part V assumed a global foliation and a compact saturated set in the regular locus, with empty interior and a transverse accumulation point. It replaced the two transverse half-planes by the components of a disk with a relatively closed set removed. This step was independent of the regularity claim in Part IV. \src{[8, 16]}
+
+\stage{route}{10 \quad 12 DEC, 11:21--23:36\hfill\hyperref[home]{TIMELINE}}{The first Lean files and the two theorems}
+
+\head{12 December, 11:21 \enspace The conditional results in version 0.1}
+The initial Lean modules isolated curvature algebra, changes of connection, transverse series, and a topological reduction to minimal sets. The types of the results still included hypotheses corresponding to missing steps in the manuscripts. \src{[12]}
+\prompt{11:39}{Please complete the Lean proofs of the nonexistence of Levi-flat hypersurfaces in \(\CP\) and of the minimal set conjecture.}
+
+\head{12:18--14:04 \enspace Versions 0.2 and 0.3}
+Version 0.2 addressed low degree, invariant algebraic curves, countable algebraic covers, and general restrictions on candidate sets. Version 0.3 treated Jouanolou foliations of every degree \(d\ge2\) and sufficiently small coefficient perturbations. It also compared leaves defined by tangent paths with leaves in compatible flow boxes. Both general problems were still open in these releases. \src{[12]}
+
+\head{14:32 \enspace A manuscript devoted to the two questions in \(\CP\)}
+\prompt{14:32}{Please also prepare a PDF in the style of an English research paper devoted just to the exceptional minimal set conjecture and the nonexistence of smooth Levi-flat hypersurfaces in \(\CP\).}
+The 14:42 draft used Part V for Theorem A and Part IV for the extension step in B. \src{[11]}
+
+\textbf{Theorem A.} The draft proposed that every regular leaf closure meets the singular set. A counterexample would contain a compact minimal set away from the singularities. The method of \hyperref[fake]{Part V} uses transverse Poincaré metrics on the complement of that set to obtain a nonpositive upper bound for the positive normal square.
+
+\textbf{Theorem B.} The draft proposed that no nonempty compact embedded smooth Levi-flat hypersurface without boundary exists in \(\CP\). The idea from Part IV was to extend the Levi direction to a holomorphic line field. A global foliation would then bring Theorem A into play.
+
+\head{15:42--15:48 \enspace Two separate checks}
+\prompt{15:42}{Which theorems have you formalized so far?}
+\prompt{15:48}{Can we prove directly that there are no smooth Levi-flat hypersurfaces in \(\CP\), without going through real analyticity?}
+Version 0.3 covered special cases. The direct argument for B proposed extending the tangent direction and applying A without first proving real analyticity of the hypersurface.
+
+\head{23:36 \enspace Aligning the formalization with the manuscript}
+\prompt{23:36}{Please use this manuscript as the basis for the formalization.}
+The next releases followed the individual sections of the paper and recorded the remaining hypotheses at each stage.
+
+\stage{analysis}{11 \quad 13 DEC, 00:10--05:52\hfill\hyperref[home]{TIMELINE}}{Metric gluing and independent proof checks}
+
+\head{13 December, 00:10 \enspace Version 0.4}
+From a hypothetical regular leaf closure avoiding the singular set, the code extracted a compact saturated set \(K\) with empty interior and a transverse accumulation point. The proof established divergence of transverse area. Constructing the global metric and solving the elliptic equation still required additional work. \src{[12]}
+
+\head{00:34--00:42 \enspace Two real-analytic arguments}
+A second pencil manuscript detailed the role of the normal square in the variation of hyperbolic cone metrics. A different discussion then asked for an explanation of the argument in transverse coordinates. \src{[8]}
+\prompt{00:42}{Please explain the proof that does not use a pencil.}
+In charts with \(M=\{\operatorname{Im}t=0\}\), the two transverse half-planes carry hyperbolic metrics. Reflection symmetry controls the overlap error. An elliptic correction and integration then address the sign of the curvature square. \src{[9]}
+
+\head{00:52 \enspace Version 0.5}
+The Lean work on the more general closed set glued the initial metric and connected transverse area divergence to upper and lower barriers. It also introduced a difference-quotient test for a local weak equation and constructed local graphs from smooth Levi-flat coordinates. \src{[12]}
+
+\head{05:23 \enspace Recording the missing steps}
+\prompt{05:23}{Please continue. Let me know if you encounter any difficulties in formalizing the entire argument.}
+The main tasks were to supply the analytic inputs to the correction equation, justify the global integration, and extend the smooth Levi direction. The 05:43 transverse metric draft treated the special case of a real-analytic hypersurface.
+
+\head{05:46 \enspace An independent review}
+\prompt{05:46}{Please check this proof independently and rigorously for gaps.}
+The review reported no gap blocking the conclusion of the particular real-analytic manuscript it examined. Its scope did not include arbitrary transverse closed sets or the smooth extension problem. \src{[9]}
+
+\head{05:52 \enspace Version 0.6}
+The formalization supplied planar uniformization, the curvature equation and the overlap estimates. It obtained local energy bounds in leaf directions. The construction still required the projective background geometry and the elliptic inputs. \src{[12]}
+
+\stage{proof}{12 \quad 13 DEC, 06:33--08:59\hfill\hyperref[home]{TIMELINE}}{The curvature integral and extension}
+
+\head{13 December, 06:33 \enspace Version 0.7 and the correction equation}
+On \(Y=\CP\setminus K\), gluing the transverse densities produces the initial quantities \(Q_0,E_0\). The Fubini--Study formulas, divergence identities and elliptic estimates now gave a smooth bounded correction \(u\) satisfying
+\[
+ \Delta_g u+Q_0=E_0e^{2u},\qquad
+ \int_Y\bigl(|\nabla_gu|^2+(1+E_0)u^2\bigr)\,dV_g<\infty .
+\]
+The Lean proof uniformly approximates shifted linear equations by projective polynomials. It constructs cutoff approximants on all of \(\CP\) and passes to an interior limit.
+The work also established the local identity in equation (6.6) of the manuscript. \src{[12]}
+
+\head{06:57 \enspace The Dirichlet variant}
+A separate real-analytic draft used a Dirichlet problem, with different cutoff and normal-derivative estimates. It kept the smooth transverse boundary that was unavailable for a general compact saturated set. \src{[9]}
+
+\head{07:23 \enspace Version 0.8 and Theorem A}
+Difference quotients controlled second derivatives with at least one leaf direction. The normalized curvature difference had trace zero and gave a nonpositive density \(D_g\). The proof combined the reference-connection transgression with the correction before applying Stokes' theorem with cutoffs. For a degree-\(d\) foliation this gave
+\[
+ 0<4\pi^2(d+2)^2=\int_YD_g\,dV_g\le0.
+\]
+The calculation required no measure-zero assumption on \(K\). It established Theorem A for homogeneous forms and tangent paths. The two extension steps for B were still inputs. \src{[12]}
+
+\head{08:59 \enspace Version 0.9 and Theorem B}
+With smooth foliated coordinates, the plaque tangent planes are complex lines. An affine projection and the real inverse function theorem give holomorphic plaque parameters. The Hermitian pairing of matrices built from the projective conormal gives a strict contraction in the transverse change of coordinates. Compatibility of finite Taylor expansions gives uniform coefficient bounds. A remainder estimate identifies the sum with the actual smooth slope, and local uniqueness gives a holomorphic line field on a neighborhood.
+
+The Lean proof replaced the meromorphic extension proposed in Section 8 of the manuscript. A finite cover by neighborhoods carrying holomorphic disc germs gives a maximum principle argument. It forces linear dependence among polynomial multiples of projective dilates of a local slope. If the slope had no local rational representation, Taylor coefficient comparison in the dilation parameter would produce arbitrarily large independent families.
+
+Rationality on one open set then suffices. Homogenization and removal of common factors give a reduced form, agreement propagates across the connected neighborhood, and tangent discs give saturation. Theorem A now applies. \src{[11, 12]}
+
+Version 0.9 thus supplied local-coordinate statements of both A and B.
+
+\stage{lean}{13 \quad 13 DEC, 09:45--21:37\hfill\hyperref[home]{TIMELINE}}{Proof reconstruction and linear alternatives}
+
+\head{13 December, 09:45 \enspace A different use of singularities}
+\prompt{09:45}{Could we use the singularities to prove that the existence of an invariant set forces the self-intersection number to be nonpositive?}
+\prompt{09:45}{By an invariant set I mean a saturated set.}
+A saturated set is a union of leaves. The 09:54 draft examined Baum--Bott sums on components of its complement. The sign question concerned the normal square. \src{[10]}
+
+\head{09:58--10:12 \enspace Refactoring the proofs}
+\prompt{09:58}{Please refactor the Lean code.}
+Version 0.10 reorganized imports and common arguments while preserving the types of 4,432 public declarations. The release used Lean 4.19.0 and Mathlib v4.19.0. The axiom reports list \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. The original release recorded 7,541 replay checks across 484 modules including the root. \src{[12]}
+
+\head{10:37--10:52 \enspace Reconstructing the proof from Lean}
+\prompt{10:37}{Please generate a natural-language proof from the Lean code. You may omit well-known arguments.}
+The Japanese reconstruction followed the formal proof, including the rationality argument in place of the manuscript's proposed meromorphic extension.
+
+\code{Levi.CP2.both_local} is the conjunction of two statements. For a holomorphic flow-box atlas, the closure of each regular leaf meets the complement of the union of those boxes. There is no nonempty compact subset satisfying \code{RealPlaqueLeviFlat}. In the latter definition, the input is a smooth ambient foliated atlas in which plaque tangent planes are invariant under the complex structure. \code{both_conjectures} combines the exceptional minimal set conjecture for reduced homogeneous forms with compatible atlases and the nonexistence statement in smooth coordinates with holomorphically parametrized plaques.
+
+The formal statements begin with the foliated charts. Constructing those charts from a vanishing Levi form via Frobenius lies outside these Lean declarations. For Theorem A, using boxes covering the whole regular locus identifies the complement with the singular set of the given foliation.
+
+\head{11:22--21:37 \enspace Alternative routes to the sign inequality}
+After a draft on holomorphic sections over expanding leafwise balls, the discussion returned to the correction equation.
+\prompt{15:49}{Please look for a method that avoids the nonlinear metric equation.}
+The 16:08 draft separated the density and potential into two linear elliptic problems. The 21:37 draft used a compact Green operator and examined local first integrals in the equality case. These were separate proposals, each with its own hypotheses. \src{[10]}
+
+\stage{cone}{14 \quad 14 DEC\hfill\hyperref[home]{TIMELINE}}{The archive and the cone metric proof}
+
+\head{14 December, 09:32--10:23 \enspace Documenting the work}
+The project archived version 0.10 on GitHub, translated its documentation into English, and archived the research history and interim manuscripts. The papers preserve different stages of the investigation, including conditional results and numerical experiments.
+
+According to the project record, the results on exceptional minimal sets and smooth Levi-flat hypersurfaces described here were obtained using \textbf{Astra 6.3} during a limited-time ChatGPT Pro discount campaign.
+
+\head{10:43 \enspace Comparing the papers with the code}
+\prompt{10:43}{I have uploaded the papers reporting the work in progress. Have all the claims in these papers been formalized?}
+The formalizations of A and B cover the statements described in the \hyperref[lean]{13 December record}. They do not verify every claim in the interim papers. In particular, the applications to fake projective planes remain research drafts. The pencil argument still needed a separate formalization.
+
+\head{11:05--11:36 \enspace A conditional obstruction}
+\prompt{11:05}{Please also formalize the alternative proof using cone metrics.}
+The first formalization proved that the local data specified by \code{ConeFamily} were incompatible. It left the construction of those data from an invariant hypersurface as a hypothesis. \src{[17]}
+
+\head{11:38--12:25 \enspace Constructing the fiber metrics}
+\prompt{11:38}{Please complete the formalization of this alternative proof as well.}
+The next stage constructed the cone metrics on ordinary fibers. A proof on each fixed domain still left a question about variation. How do the metrics change as the line moves and tangencies collide? \src{[17]}
+
+\head{15:45 \enspace The invariant hypersurface theorem}
+The \Repo{Levi/PencilTheorem.lean}{pencil theorem} rules out a nonempty compact nonsingular real-analytic hypersurface saturated by a reduced projective foliation on \(\CP\). The proof derives avoidance of singularities, separation, and the variation estimates needed for the contradiction between residue and flux. The \Repo{ConePencil.md}{Levi-flat corollaries} use an extension step to produce the ambient form. The smooth and minimal set statements use the earlier argument. \src{[17]}
+
+\head{Evening \enspace Restoring the sequence of questions}
+The record brought together the translated questions, the five drafts on fake projective planes, and the API experiments. The residue audit illustrates the distinction between these sources. The topology team proposed a test, a separate calculation established its range, and the all-on-one-side case remained open by that test alone.
+
+\stage{sources}{SOURCES \hfill\hyperref[home]{TIMELINE}}{Research records and manuscript references}
+\setlength{\parskip}{.18em plus .1em minus .05em}
+{\small
+\refrow{[1]}{M. Adachi and J. Brinkschulte, \emph{Curvature restrictions for Levi-flat real hypersurfaces in complex projective planes}, Ann. Inst. Fourier 65 (2015), 2547--2569. \href{https://doi.org/10.5802/aif.2995}{DOI}.}
+\refrow{[2]}{A. Lins Neto, \emph{A note on projective Levi flats and minimal sets of algebraic foliations}, Ann. Inst. Fourier 49 (1999), 1369--1385. \href{https://doi.org/10.5802/aif.1721}{DOI}. See Theorem 4 for extension.}
+\refrow{[3]}{R. Shafikov, \emph{Levi-flats in \(\mathbb{CP}^n\), a survey for nonexperts} (2025), \href{https://arxiv.org/abs/2501.15710}{arXiv:2501.15710}.}
+\refrow{[4]}{The \(-22\) curvature bound for Levi-flat hypersurfaces in \(\CP\) (24 November 2026).}
+\refrow{[5]}{Weighted canonical Bergman spaces at a Levi-flat boundary and Transverse Regularity of CR Sections on Levi-flat Three-Manifolds.}
+\refrow{[6]}{Research log, versions 1--25, and final report (8 December 2026). Unpublished project records in Japanese.}
+\refrow{[7]}{Sidewise Baum--Bott residue audit, Real-analytic Levi-flats in the projective plane, and Leaf accumulation for \(F_4\).}
+\refrow{[8]}{Hyperbolic cone metrics and the Baum--Bott sum on a pencil of lines and Normal bundle self-intersection and real-analytic Levi-flats.}
+\refrow{[9]}{Transverse metrics and real-analytic Levi-flats, its unpublished Japanese audit, and the Dirichlet problem manuscript.}
+\refrow{[10]}{Residues on the complement of a compact saturated set, Holomorphic sections on expanding leafwise balls, Two linear equations and localized Baum--Bott sums, and Baum--Bott sums and local first integrals.}
+\refrow{[11]}{Exceptional Minimal Sets and Smooth Levi-Flat Hypersurfaces in the Complex Projective Plane (12 December 2026, 13 pages).}
+\refrow{[12]}{\Repo{README.md}{CP2-Lean 0.10 release notes}, \Repo{Legacy.md}{version 0.1}, \Repo{Previous.md}{version 0.2}, \Repo{Levi/ManuscriptConclusion.lean}{the two conclusion declarations}, \Repo{reports/ProofRoute.txt}{proof dependencies}, and the unpublished Japanese proof reconstructed from Lean.}
+}
+
+\head{Fake projective plane research materials}
+{\small
+These entries identify the working papers used in the investigation. The five parts are research drafts dated 12 December 2026.
+\refrow{[13]}{4--5 December. \code{fpp_pencil_calculation.zip} (README), \code{fpp_leaf_dynamics.zip} (NUMERICS), and \code{fpp_brownian.zip} (BROWNIAN).}
+\refrow{[14]}{\emph{Real-analytic Levi-flats in fake projective planes}, Part I, pp.~1--3, and Part II, pp.~1--6. The latter revises the circle bundle restrictions.}
+\refrow{[15]}{Part III, revision 3, \emph{A normal bundle inequality for invariant Levi-flats}, pp.~1, 5, 8--11, and the accompanying \emph{Response to the second referee report}, item 1.}
+\refrow{[16]}{Part IV, \emph{From smooth Levi-flats to holomorphic foliations}, pp.~1--8, and Part V, \emph{Exceptional minimal sets and the normal Chern number}, pp.~1--3.}
+}
+\head{Cone metric formalization and research chronology}
+{\small
+\refrow{[17]}{\Repo{ConePencil.md}{Proof guide} and \Repo{Levi/PencilTheorem.lean}{invariant hypersurface theorem}. The 14 December entries trace the development from a conditional obstruction to the invariant hypersurface theorem.}
+\refrow{[18]}{Selected user messages from the research conversations of 4 November through 14 December 2026, dated in Japan time. Release times refer to the saved project packages. The numbered quotations exclude research-system instructions and relayed tasks.}
+}
+{\small
+\refrow{[19]}{Colab evaluation records for versions 0.5.0 and 0.5.1, including the Responses API trial. Design review of 10 December and run \code{20261209-233222-280083}. Run identifiers use UTC.}
+\refrow{[20]}{Version 0.6.1 runs \code{20261210-033537-944730} and \code{20261210-053531-186038}. Operator review, upgrade notes, and version 0.6.2 runs \code{20261211-113735-389199} and \code{20261211-215406-139766}.}
+}
+\end{document}

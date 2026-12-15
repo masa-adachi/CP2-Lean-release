@@ -1,0 +1,15 @@
+def Levi.CP2.SmoothNonexistence : Prop :=
+∀ (K : Set P), ¬SmoothLeviFlat K
+def Levi.CP2.MinimalSetConjecture : Prop :=
+∀ {d : ℕ} {I : Type} (F : Form d) (B : Boxes P I), F.Reduced → Presents F B → ∀ (K : Set P), ¬B.atlas.Exceptional K
+'Levi.CP2.SmoothLeviFlat.no_countable_cover_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Presents.closure_of_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Presents.leaf_closure_low_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Presents.uncountable_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Pencil.vertex_mem_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Jouanolou.orbit_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Jouanolou.stable_path_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Presents.pathLeaf_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.SmoothLeviFlat.section_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Examples.pencil_application' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Examples.plaque_leaves_hypersurface' depends on axioms: [propext, Classical.choice, Quot.sound]

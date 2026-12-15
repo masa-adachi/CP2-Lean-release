@@ -1,0 +1,6 @@
+import Levi.ManuscriptFlow verified: Manuscript.theoremA_paths, minimalSetConjecture
+import Levi.ManuscriptLocal verified: Manuscript.theoremA_local, HolomorphicBoxes.noRegularCompact
+import Levi.ManuscriptSmooth verified: Manuscript.theoremB, noRealPlaqueLeviFlat, smoothNonexistence
+import Levi.HolomorphicCollar verified: Manuscript.proposition_7_1, SmoothLeviFlat.collar
+import Levi.RationalSlope verified: Manuscript.one_slope_extension, Ten.slope_germs_of_discs
+import Levi.ManuscriptConclusion verified: both_conjectures, both_local

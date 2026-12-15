@@ -1,0 +1,3 @@
+'Levi.CP2.Examples.affinePatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Examples.affineFlat_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levi.CP2.Examples.affineFlat_not_compact' depends on axioms: [propext, Classical.choice, Quot.sound]

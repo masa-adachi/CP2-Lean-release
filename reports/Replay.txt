@@ -1,0 +1,30 @@
+Found 630 Levi modules. Loading external dependencies.
+25/630 modules, 943 declarations checked.
+50/630 modules, 1815 declarations checked.
+75/630 modules, 2416 declarations checked.
+100/630 modules, 2894 declarations checked.
+125/630 modules, 3641 declarations checked.
+150/630 modules, 4257 declarations checked.
+175/630 modules, 4817 declarations checked.
+200/630 modules, 5380 declarations checked.
+225/630 modules, 6075 declarations checked.
+250/630 modules, 6410 declarations checked.
+275/630 modules, 6721 declarations checked.
+300/630 modules, 7086 declarations checked.
+325/630 modules, 7376 declarations checked.
+350/630 modules, 7627 declarations checked.
+375/630 modules, 7885 declarations checked.
+400/630 modules, 8183 declarations checked.
+425/630 modules, 8472 declarations checked.
+450/630 modules, 8741 declarations checked.
+475/630 modules, 9362 declarations checked.
+500/630 modules, 9664 declarations checked.
+525/630 modules, 9923 declarations checked.
+550/630 modules, 10198 declarations checked.
+575/630 modules, 10440 declarations checked.
+600/630 modules, 10843 declarations checked.
+625/630 modules, 11235 declarations checked.
+630/630 modules, 11262 declarations checked.
+Compiler helpers excluded by Lean Replay: 2433 unsafe, 6 partial.
+Verified 11262 declarations, including 78 repeated theorem proofs.
+Axiom dependencies #[propext, Quot.sound, Classical.choice].
