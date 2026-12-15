@@ -4,6 +4,8 @@
 
 > **Verification status.** The chronology describes exploratory work as it stood at each date. Some claims in that work remain unverified. The [English proof guide](../../Version09.md) gives the statements formalized in Lean, their hypotheses, and the differences from the original manuscript. The [Lean declarations](../../Levi/ManuscriptConclusion.lean) give the exact formulations.
 
+[Main proof manuscript (PDF)](Exceptional-minimal-sets-and-Levi-flats-in-CP2.pdf) · Research draft for independent verification. The [Lean proof guide](../../Version09.md) explains the coordinate changes in Section 7 and the alternative argument used in Section 8.
+
 [English research history (PDF)](research-history.pdf) · [XeLaTeX source](research-history.tex) · [CP2-Lean release notes](../../README.md)
 
 The English history follows the investigation from 4 November through 14 December 2026. It places **50 translated prompts from the researcher** alongside the work in progress when each question was asked. All times are in Japan (JST). The PDF contents page links to each dated entry.
