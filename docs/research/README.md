@@ -6,6 +6,10 @@
 
 [Main proof manuscript (PDF)](Exceptional-minimal-sets-and-Levi-flats-in-CP2.pdf) · Research draft for independent verification. The [Lean proof guide](../../Version09.md) explains the coordinate changes in Section 7 and the alternative argument used in Section 8.
 
+[English paper reconstructed from Lean (PDF)](CP2-Lean-Proof-en.pdf) · [LaTeX source](CP2-Lean-Proof-en.tex). This exposition follows the curvature obstruction, the holomorphic extension of the plaque direction, and the rational-slope argument used for the two main declarations. It links the proof steps to the Lean source.
+
+[Alternative proof using cone metrics on a pencil of lines (PDF)](Cone_metrics_Levi_flats.pdf). This research draft treats compact nonsingular real-analytic invariant hypersurfaces. The [cone-metric proof guide](../../ConePencil.md) describes the hypotheses and the corresponding formal statements.
+
 [English research history (PDF)](research-history.pdf) · [XeLaTeX source](research-history.tex) · [CP2-Lean release notes](../../README.md)
 
 The English history follows the investigation from 4 November through 14 December 2026. It places **50 translated prompts from the researcher** alongside the work in progress when each question was asked. All times are in Japan (JST). The PDF contents page links to each dated entry.

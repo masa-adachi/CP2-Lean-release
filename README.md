@@ -28,7 +28,7 @@ Version 0.10 reorganizes the proofs from 0.9. It preserves the statements, hypot
 
 [Theorem index](INDEX.md) · [Manuscript and proof guide for 0.9](Version09.md) · [Main signatures](reports/Signatures.txt) · [Public API comparison](reports/API.txt)
 
-[Main proof manuscript (PDF)](docs/research/Exceptional-minimal-sets-and-Levi-flats-in-CP2.pdf) · [English research history and translated prompts](docs/research/README.md)
+[Main proof manuscript (PDF)](docs/research/Exceptional-minimal-sets-and-Levi-flats-in-CP2.pdf) · [English paper reconstructed from Lean (PDF)](docs/research/CP2-Lean-Proof-en.pdf) · [Alternative cone-metric proof for the real-analytic case (PDF)](docs/research/Cone_metrics_Levi_flats.pdf) · [English research history and translated prompts](docs/research/README.md)
 
 ## 1. Reading the proofs
 
