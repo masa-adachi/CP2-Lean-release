@@ -10,7 +10,7 @@
 
 [Alternative proof using cone metrics on a pencil of lines (PDF)](Cone_metrics_Levi_flats.pdf). This research draft treats compact nonsingular real-analytic invariant hypersurfaces. The [cone-metric proof guide](../../ConePencil.md) describes the hypotheses and the corresponding formal statements.
 
-[English research history (PDF)](research-history.pdf) · [XeLaTeX source](research-history.tex) · [CP2-Lean 0.10 release notes](../../Version10.md)
+[English research history (PDF)](research-history.pdf) · [CP2-Lean 0.10 release notes](../../Version10.md)
 
 The English history follows the investigation from 4 November through 14 December 2026. It places **50 translated prompts from the researcher** alongside the work in progress when each question was asked. All times are in Japan (JST). The PDF contents page links to each dated entry.
 
