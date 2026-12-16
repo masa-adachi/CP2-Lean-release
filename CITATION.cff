@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this research dataset, please cite it as follows."
+type: dataset
+title: "Exceptional minimal sets and Levi-flat hypersurfaces in CP²"
+authors:
+  - family-names: Adachi
+    given-names: Masanori
+    affiliation: Shizuoka University
+url: "https://github.com/masa-adachi/CP2-Lean-release"
+abstract: >-
+  This dataset brings together proposed proofs concerning exceptional minimal
+  sets and smooth Levi-flat hypersurfaces in the complex projective plane,
+  the accompanying Lean formalization, and a research history with translated
+  prompts. Masanori Adachi guided the investigation through prompts and curated
+  the collection. ChatGPT generated the manuscripts, Lean code, and prompt
+  records. The README describes the scope of the formalization and the terms
+  of use for the code, manuscripts, and research records.
+keywords:
+  - complex projective plane
+  - Levi-flat hypersurfaces
+  - holomorphic foliations
+  - exceptional minimal sets
+  - Lean
+  - AI-assisted mathematics
