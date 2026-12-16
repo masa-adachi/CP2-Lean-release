@@ -17,10 +17,10 @@ abstract: >-
   the accompanying Lean formalization, and a research history with translated
   prompts. Masanori Adachi guided the investigation through prompts and curated
   the collection. ChatGPT generated the manuscripts, Lean code, and prompt
-  records. The README describes the scope of the formalization and the terms
-  of use for the code, manuscripts, and research records.
+  records. The README describes the scope of the formalization.
   The code and build configuration are licensed under Apache-2.0.
-  All rights are reserved for the manuscripts and research records.
+  If you use these materials in your research, please cite the dataset.
+  Third-party materials remain subject to their respective terms.
 keywords:
   - complex projective plane
   - Levi-flat hypersurfaces
