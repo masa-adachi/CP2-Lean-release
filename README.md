@@ -14,7 +14,7 @@ While I am aware that there are many practical issues to be addressed, I would l
 
 Update (2026-12-16). A DOI has been added for future reference. I expanded the explanation of how this repository can be used as a research dataset.
 
-Update (2026-12-17). ChatGPT 6.3-Astra may be able to reproduce the proofs independently. If you are interested, I encourage you to try this with your own AI, instructing it not to consult the contents of this repository.
+Update (2026-12-17). ChatGPT 6.3-Astra may be able to reproduce the proofs independently just by posing the problem. If you are interested, I encourage you to try this with your own AI, instructing it not to consult the contents of this repository.
 
 ---
 
