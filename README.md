@@ -67,6 +67,10 @@ When adding a module, [Audit.lean](Audit.lean) compares the imported modules wit
 
 [0.1](Legacy.md) · [0.2](Previous.md) · [0.3](Version03.md) · [0.4](Version04.md) · [0.5](Version05.md) · [0.6](Version06.md) · [0.7](Version07.md) · [0.8](Version08.md) · [0.9](Version09.md) · [0.10](Version10.md)
 
+## Funding
+
+This work was supported by JSPS KAKENHI Grant Numbers [JP24K06776](https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-24K06776/) and [JP25K21994](https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-25K21994/).
+
 ## License
 
 The Lean source files, Python and shell scripts, and build configuration are licensed under the [Apache License, Version 2.0](LICENSE).

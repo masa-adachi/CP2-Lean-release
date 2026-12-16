@@ -21,6 +21,7 @@ abstract: >-
   The code and build configuration are licensed under Apache-2.0.
   If you use these materials in your research, please cite the dataset.
   Third-party materials remain subject to their respective terms.
+  This work was supported by JSPS KAKENHI Grant Numbers JP24K06776 and JP25K21994.
 keywords:
   - complex projective plane
   - Levi-flat hypersurfaces
