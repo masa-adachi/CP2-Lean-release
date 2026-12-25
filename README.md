@@ -16,7 +16,7 @@ Update (2026-12-16). A DOI has been added for future reference. I expanded the e
 
 Update (2026-12-17). ChatGPT 6.3-Astra may be able to reproduce the proofs independently simply by being asked to solve the problems. If you are interested, I encourage you to try this with your own AI, instructing it not to consult the contents of this repository.
 
----
+Update (2026-12-25). In the update above, I encouraged readers to try reproducing the proofs independently. I used the phrase “may be able to reproduce” because, in my initial experiments, I had not fully prevented ChatGPT from drawing on earlier conversations. I have since conducted more carefully controlled experiments using ChatGPT 6.3-Astra. Despite repeated attempts, I have so far been unable to reproduce the key arguments using simple prompts alone. The many failed attempts may well have been essential to finding the right approach (今の一当は昨の百不当の力なり). As further attempts may lead to unnecessary energy consumption in data centers, I would be grateful if you could make use of the data provided in this repository instead.
 
 ## English proof manuscripts
 
